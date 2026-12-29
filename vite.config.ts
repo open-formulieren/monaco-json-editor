@@ -7,11 +7,11 @@ import {playwright} from '@vitest/browser-playwright';
 import dts from 'unplugin-dts/vite';
 import {defineConfig} from 'vite';
 
-import {peerDependencies} from './package.json' with {type: 'json'};
+import packageJson from './package.json' with {type: 'json'};
 
 // We deliberately do not externalize direct dependencies to make this library properly
 // self-contained.
-const externalPackages = [...Object.keys(peerDependencies || {})];
+const externalPackages = [...Object.keys(packageJson.peerDependencies || {})];
 
 // Creating regexes of the packages to make sure subpaths of the
 // packages are also treated as external
